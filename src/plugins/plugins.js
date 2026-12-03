@@ -1,0 +1,16 @@
+/** Optional, instance-scoped plugins for Sentinal. @module */
+export { counterUp } from './plugin_analytics.js';
+export { scrollSync } from './plugin_scrollSync.js';
+export { spotlight } from './plugin_spotlight.js';
+export { stickyManager } from './plugin_sticky-manager.js';
+export { waypoints } from './plugin_waypoints.js';
+
+/** @typedef {import('./plugin_analytics.js').CountHelper} CountHelper */
+/** @typedef {import('./plugin_scrollSync.js').ScrollSyncOptions} ScrollSyncOptions */
+/** @typedef {import('./plugin_scrollSync.js').ScrollSyncHelper} ScrollSyncHelper */
+/** @typedef {import('./plugin_spotlight.js').SpotlightOptions} SpotlightOptions */
+/** @typedef {import('./plugin_spotlight.js').SpotlightHelper} SpotlightHelper */
+/** @typedef {import('./plugin_sticky-manager.js').StickyOptions} StickyOptions */
+/** @typedef {import('./plugin_sticky-manager.js').StickyHelper} StickyHelper */
+/** @typedef {import('./plugin_waypoints.js').WaypointOptions} WaypointOptions */
+/** @typedef {import('./plugin_waypoints.js').WaypointHelper} WaypointHelper */

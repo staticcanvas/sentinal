@@ -1,0 +1,27 @@
+<div class="playground" data-playground data-module="{{ "assets/library/sentinal.esm.js" | relURL }}" data-plugins="{{ "assets/plugins/plugins.js" | relURL }}">
+  <div class="playground-toolbar">
+    <label for="threshold">Threshold <output id="threshold-value" for="threshold">50%</output></label>
+    <input type="range" id="threshold" min="0" max="90" step="5" value="50">
+    <button type="button" id="reset-playground">Reset</button>
+  </div>
+  <div class="playground-grid">
+    <section class="viewport" id="observer-root" tabindex="0" aria-label="Scrollable observation viewport">
+      <div class="scroll-track">
+        <div class="sample" id="intro"><strong>Start here</strong><p>Scroll inside this panel to reach each target.</p></div>
+        <div class="sample" id="reveal" data-reveal><strong>Reveal target</strong><p>The border follows the visibility threshold.</p></div>
+        <div class="sample" id="once" data-once><strong>One-shot target</strong><p>Its entry count stays at one after you revisit it.</p><p>Counter plugin: <span id="counter-value" data-target="120">0</span></p></div>
+        <div class="sample" id="lazy" data-lazy><strong>Lazy target</strong><img width="120" height="54" alt="Lazy-loaded Sentinal sample" data-src="{{ "assets/lazy-sample.png" | relURL }}"></div>
+      </div>
+    </section>
+    <section class="dashboard" aria-label="Observer readings">
+      <dl>
+        <div><dt>Reveal target</dt><dd id="visibility">Outside</dd></div>
+        <div><dt>One-shot entries</dt><dd id="once-count">0</dd></div>
+        <div><dt>Lazy asset</dt><dd id="lazy-state">Waiting</dd></div>
+      </dl>
+      <h2>Recent events</h2>
+      <ol id="events" class="events"></ol>
+    </section>
+  </div>
+</div>
+<script type="module" src="{{ "assets/playground.mjs" | relURL }}"></script>
