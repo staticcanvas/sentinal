@@ -6,7 +6,10 @@
 /** @typedef {string | Element | Iterable<Element> | null | undefined} Targets */
 /** @typedef {(element: Element, entry: IntersectionObserverEntry) => void} VisibilityCallback */
 /** @typedef {(element: Element, ratio: number, entry: IntersectionObserverEntry) => void} ProgressCallback */
-/** @typedef {(instance: Sentinal) => void} Plugin */
+/**
+ * @template [Result=void]
+ * @typedef {(instance: Sentinal) => Result} Plugin
+ */
 /** @typedef {ReturnType<typeof setTimeout>} PendingTimer */
 /**
  * @typedef {object} TargetState
@@ -283,12 +286,14 @@ export class Sentinal {
   }
 
   /**
-   * Install a plugin on this instance.
-   * @param {Plugin} pluginFn
-   * @returns {void}
+   * Install a plugin and return its result, such as a registration helper.
+   * @template Result
+   * @param {Plugin<Result>} pluginFn Installer for this instance.
+   * @returns {Result} Value returned by the installer.
    */
   plugin(pluginFn) {
-    if (typeof pluginFn === 'function') pluginFn(this);
+    if (typeof pluginFn !== 'function') throw new TypeError('A Sentinal plugin must be a function.');
+    return pluginFn(this);
   }
 
   /**

@@ -39,8 +39,24 @@ Pass an element reference or select only elements in that root. Call `unwatch(ta
 
 ## Lazy loading
 
-Set `data-src` on an image or compatible media element. Use `data-bg` to set a CSS background. The target receives the source on entry and then stops observing.
+Set `data-src` on an image or compatible media element, `data-srcset` for responsive sources, or `data-bg` for a CSS background. The target receives the source on entry and then stops observing.
 
 ```js
 sentinal.lazyLoad('img[data-src], [data-bg]');
 ```
+
+## Manage application lifecycle
+
+Create the observer after the host element mounts. Return its cleanup to the same lifecycle that created it. The cleanup stops observation and leaves any classes already applied to the DOM.
+
+```js
+import { Sentinal } from '@staticcanvas/sentinal';
+
+export function mountVisibility(host) {
+  const sentinal = new Sentinal();
+  sentinal.watch(host.querySelectorAll('[data-reveal]'), { inView: 'visible' });
+  return () => sentinal.disconnect();
+}
+```
+
+After replacing a component’s DOM nodes, register the new nodes with `watch()`. Use `refresh()` when the target elements stay the same and the observer needs to be recreated.

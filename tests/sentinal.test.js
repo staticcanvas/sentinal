@@ -299,8 +299,10 @@ test('waypoints and scroll sync respond to native visibility and ratio updates',
   const output = element();
   const { observers, entry } = browser(t, { 'nav a': [link, other], '#progress': [output] });
   const sentinal = new Sentinal();
-  sentinal.plugin(waypoints);
-  sentinal.waypoints(section);
+  const highlight = sentinal.plugin(waypoints);
+  assert.equal(highlight, sentinal.waypoints);
+  assert.throws(() => sentinal.plugin(null), /must be a function/);
+  highlight(section);
   observers[0].emit(entry(section, 1));
   assert.equal(link.classList.contains('active'), true);
   assert.equal(other.classList.contains('active'), false);

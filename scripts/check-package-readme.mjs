@@ -125,7 +125,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       const options: WatchOptions = { enter(element, entry) { element.classList.toggle('visible', entry.isIntersecting); } };
       const observer = new Sentinal({ threshold: [0.25, 0.75] });
       observer.watch('.card', options)();
-      scrollSync(observer)('.card', { target: '#progress', update(ratio) { ratio.toFixed(2); } })();
+      observer.plugin(scrollSync)('.card', { target: '#progress', update(ratio) { ratio.toFixed(2); } })();
     `
     );
     writeFileSync(

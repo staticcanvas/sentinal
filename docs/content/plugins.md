@@ -3,14 +3,14 @@ title = "Plugins"
 description = "Install optional instance-level helpers for counters, waypoints, and scroll progress."
 +++
 
-Load the optional ESM entry `@staticcanvas/sentinal/plugins`. Each installer returns its configured helper and also attaches it to the instance for use with the existing `plugin()` method.
+Load the optional ESM entry `@staticcanvas/sentinal/plugins`. Call `sentinal.plugin(installer)` to get the typed registration helper. The built-in installers also attach their method to the instance for JavaScript callers. Each registration returns a cleanup function.
 
 ```js
 import { Sentinal } from '@staticcanvas/sentinal';
 import { counterUp } from '@staticcanvas/sentinal/plugins';
 
 const sentinal = new Sentinal();
-const count = counterUp(sentinal);
+const count = sentinal.plugin(counterUp);
 count('.counter', 800);
 ```
 

@@ -34,7 +34,7 @@ Targets can be a CSS selector, an element, or an iterable of elements. A selecto
 | `debug(enable?)` | Toggles the viewport guide. |
 | `disconnect()` | Cancels watches and pending scene work and removes the guide. |
 | `emit(name, detail?)` | Dispatches a `CustomEvent` on `document`. |
-| `plugin(install)` | Calls the installer with this instance. |
+| `plugin(install)` | Calls the installer with this instance and returns its typed result. |
 
 ## Watch options
 

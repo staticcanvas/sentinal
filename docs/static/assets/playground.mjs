@@ -49,7 +49,7 @@ function reset() {
     record('One-shot fired');
   });
   sentinal.lazyLoad(image);
-  stopCounter = counterUp(sentinal)(counter, 450);
+  stopCounter = sentinal.plugin(counterUp)(counter, 450);
 }
 
 image.addEventListener('load', () => {
