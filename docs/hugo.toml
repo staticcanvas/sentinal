@@ -1,0 +1,35 @@
+baseURL = 'https://staticcanvas.github.io/sentinal/'
+title = 'Sentinal'
+defaultContentLanguage = 'en'
+disableKinds = ['taxonomy', 'term']
+enableRobotsTXT = true
+
+[menus]
+  [[menus.main]]
+    name = 'Overview'
+    pageRef = '/'
+    weight = 10
+  [[menus.main]]
+    name = 'Get started'
+    pageRef = '/getting-started'
+    weight = 20
+  [[menus.main]]
+    name = 'Playground'
+    pageRef = '/playground'
+    weight = 30
+  [[menus.main]]
+    name = 'API'
+    pageRef = '/api'
+    weight = 40
+  [[menus.main]]
+    name = 'Plugins'
+    pageRef = '/plugins'
+    weight = 50
+  [[menus.main]]
+    name = 'Downloads'
+    pageRef = '/downloads'
+    weight = 60
+  [[menus.main]]
+    name = 'Changelog'
+    pageRef = '/changelog'
+    weight = 70

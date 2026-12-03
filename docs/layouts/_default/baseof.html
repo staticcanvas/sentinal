@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description | default "Sentinal IntersectionObserver documentation and browser playground." }}">
+  <title>{{ if .IsHome }}Sentinal documentation{{ else }}{{ .Title }} | Sentinal{{ end }}</title>
+  <link rel="stylesheet" href="{{ "assets/site.css" | relURL }}">
+  <script type="module" src="{{ "assets/search.mjs" | relURL }}"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" data-pagefind-ignore>
+    <div class="shell header-layout">
+      <a class="wordmark" href="{{ "" | relURL }}">Sentinal<span> / Docs</span></a>
+      <a class="source" href="https://github.com/staticcanvas/sentinal">GitHub</a>
+    </div>
+  </header>
+  <div class="shell site-layout">
+    <aside data-pagefind-ignore>
+      <nav aria-label="Documentation">
+        {{ range .Site.Menus.main }}
+        {{ with .Page }}<a href="{{ .RelPermalink }}" {{ if eq .RelPermalink $.RelPermalink }}aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}
+        {{ end }}
+      </nav>
+      <form role="search" id="search" data-index="{{ "pagefind/pagefind.js" | relURL }}" data-base="{{ "" | relURL }}">
+        <label for="query">Search docs</label>
+        <div class="search-form">
+          <input type="search" id="query" name="q" required>
+          <button>Find</button>
+        </div>
+        <p id="search-status" role="status"></p>
+        <ul id="search-results" class="search-results"></ul>
+      </form>
+    </aside>
+    <main id="content" data-pagefind-body>
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+</body>
+</html>
