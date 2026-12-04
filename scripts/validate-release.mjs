@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
@@ -22,6 +23,28 @@ export function validateTag(tag, version) {
   const match = tagPattern.exec(tag);
   if (!match || match[1] + (match[5] || '') !== version) {
     throw new Error(`Release tag ${tag} must match package version ${version}.`);
+  }
+}
+
+function validateArchive(file, bundleRoot, expectedBundles) {
+  const archivePath = join('dist/release-artifacts', file);
+  const isZip = file.endsWith('.zip');
+  const command = isZip ? 'unzip' : 'tar';
+  const entries = execFileSync(command, [isZip ? '-Z1' : '-tzf', archivePath], {
+    encoding: 'utf8',
+  })
+    .trimEnd()
+    .split('\n')
+    .sort();
+  const expectedEntries = ['dist/', ...expectedBundles.map((bundle) => `dist/${bundle}`)];
+  if (entries.join('\n') !== expectedEntries.join('\n')) {
+    throw new Error(`${file} must contain exactly the staged bundles and source maps.`);
+  }
+  for (const bundle of expectedBundles) {
+    const bytes = execFileSync(command, [isZip ? '-p' : '-xOzf', archivePath, `dist/${bundle}`]);
+    if (!bytes.equals(readFileSync(join(bundleRoot, bundle)))) {
+      throw new Error(`${file} contains stale or corrupted bytes for ${bundle}.`);
+    }
   }
 }
 
@@ -71,9 +94,7 @@ export function validateRelease(packageRoot = 'dist/sentinal') {
   }
 
   for (const file of archiveNames(version)) {
-    if (!statSync(join('dist/release-artifacts', file)).size) {
-      throw new Error(`Release archive ${file} is empty.`);
-    }
+    validateArchive(file, bundleRoot, expected);
   }
   console.log(`Version, bundle budget, source maps and archives verified for ${name}@${version}.`);
 }
